@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Results Dashboard - LSTM</title>
+  <style> body { font-family: Arial, sans-serif; padding: 20px }
+  .metrics { margin-bottom: 20px; }
+  .metric-table td, .metric-table th { padding: 6px 10px; border: 1px solid #ddd; }
+  .images { display: flex; flex-wrap: wrap; gap: 10px; }
+  .images img { max-width: 600px; border: 1px solid #ccc; padding: 4px; background: #fff }
+  </style>
+</head>
+<body>
+  <h1>Model Results - LSTM</h1>
+<div class="metrics">
+<h2>Metrics</h2>
+<table class="metric-table">
+<tr><th>Dimension</th><th>MAE</th><th>RMSE</th><th>R²</th></tr>
+<tr><td>Overall</td><td>7.4382</td><td>10.3016</td><td>-3.0529</td></tr>
+<tr><td>dim_1</td><td>0.5148</td><td>1.2582</td><td>-0.1436</td></tr>
+<tr><td>dim_2</td><td>6.5930</td><td>7.9220</td><td>-2.2490</td></tr>
+<tr><td>dim_3</td><td>8.8442</td><td>10.6169</td><td>-0.8608</td></tr>
+<tr><td>dim_4</td><td>19.1540</td><td>19.8079</td><td>-14.3597</td></tr>
+<tr><td>dim_5</td><td>6.8779</td><td>8.1872</td><td>-0.7343</td></tr>
+<tr><td>dim_6</td><td>8.3323</td><td>9.9482</td><td>-2.3567</td></tr>
+<tr><td>dim_7</td><td>1.7513</td><td>2.7309</td><td>-0.6664</td></tr>
+</table>
+</div>
+<div class="images">
+<div><img src="prediction_errors_analysis.png" alt="prediction_errors_analysis.png"/></div>
+</div>
+</body>
+</html>

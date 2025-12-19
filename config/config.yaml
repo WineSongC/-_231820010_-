@@ -1,0 +1,41 @@
+data:
+  raw_data_path: "data/raw/2023_MCM_Problem_C_Data.xlsx"
+  processed_data_path: "data/processed/wordle_processed.csv"
+  sequence_length: 30
+  test_size: 0.2
+  validation_size: 0.1
+
+model:
+  lstm:
+    embedding_dim: 128
+    hidden_dim: 256
+    num_layers: 2
+    dropout: 0.3
+    learning_rate: 0.001
+    weight_decay: 0.0
+    batch_size: 32
+    epochs: 100
+    patience: 10
+    
+  transformer:
+    d_model: 256
+    nhead: 8
+    num_layers: 4
+    dropout: 0.1
+    learning_rate: 0.0001
+    weight_decay: 0.0
+
+features:
+  word_features: ["word_length", "vowel_count", "consonant_count", "unique_letters", 
+                  "common_letters_score", "difficulty_score"]
+  temporal_features: ["day_of_week", "month", "is_weekend"]
+  statistical_features: ["rolling_avg_attempts", "rolling_success_rate"]
+
+training:
+  use_wandb: true
+  project_name: "wordle_prediction"
+  experiment_name: "lstm_baseline"
+  scheduler:
+    factor: 0.5
+    patience: 3
+    min_lr: 1e-7
